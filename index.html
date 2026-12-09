@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For VaRuN ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --gold: #d6b878;
+  --gold-light: #f0dcae;
+  --bg: #080808;
+  --paper: #e9dfcb;
+  --ink: #29231d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #eee6d7;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, #8a6b3018, transparent 35%),
+    radial-gradient(circle at 80% 75%, #8a6b3012, transparent 35%);
+  z-index: -1;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 18%, #d6b878, transparent),
+    radial-gradient(1px 1px at 45% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 60%, #d6b878, transparent),
+    radial-gradient(1px 1px at 30% 65%, #fff, transparent);
+  background-size: 220px 220px;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+.screen.active { display: flex; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 10px 0;
+}
+
+.gold { color: var(--gold-light); }
+
+.subtitle {
+  color: #aaa093;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  margin: 12px 0 30px;
+}
+
+button {
+  border: 1px solid #b99b5c;
+  color: var(--gold-light);
+  background: #17130d;
+  padding: 13px 25px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: .25s;
+  margin: 8px;
+}
+
+button:hover {
+  background: #302515;
+  transform: translateY(-2px);
+}
+
+.envelope {
+  font-size: 90px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 18px #d6b87835);
+  transition: .3s;
+  margin: 20px;
+}
+
+.envelope:hover { transform: scale(1.08); }
+
+.countdown {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.time-box {
+  border: 1px solid #78633b;
+  padding: 17px 20px;
+  min-width: 75px;
+  background: #12100c;
+}
+
+.time-box strong {
+  display: block;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.time-box span {
+  color: #948b7b;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 20px;
+  filter: drop-shadow(0 0 25px #d6b87830);
+}
+
+.candle-note {
+  color: #b9ad9b;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+}
+
+.hidden { display: none !important; }
+
+.music {
+  position: fixed;
+  bottom: 16px;
+  right: 14px;
+  z-index: 5;
+  background: #15120d;
+  border: 1px solid #78633b;
+  padding: 8px 12px;
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+#letterScreen {
+  padding: 65px 18px 100px;
+}
+
+.letter-wrap {
+  width: min(760px, 100%);
+  margin: 20px auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(25px, 6vw, 65px);
+  text-align: left;
+  box-shadow: 0 15px 70px #0009;
+  position: relative;
+}
+
+.letter-wrap::before {
+  content: "✦";
+  color: #a58b58;
+  position: absolute;
+  top: 17px;
+  right: 22px;
+  font-size: 18px;
+}
+
+.letter-wrap h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  font-weight: 400;
+  color: #6d5734;
+  margin: 0 0 18px;
+}
+
+.letter-wrap p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.letter-wrap .letter-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: #745b32;
+  margin: 28px 0 15px;
+}
+
+.wishes {
+  border-left: 2px solid #b79a65;
+  padding: 8px 0 8px 18px;
+  margin: 20px 0;
+}
+
+.wishes p { font-style: italic; }
+
+.signature {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 37px !important;
+  color: #745b32;
+  margin-top: 8px !important;
+}
+
+.ps {
+  font-style: italic;
+  color: #766044;
+}
+
+.closing {
+  text-align: center;
+  color: #745b32;
+  font-style: italic;
+  padding-top: 10px;
+}
+
+.flower {
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+  margin: 0 5px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.small-note {
+  color: #817768;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+  .letter-wrap p { font-size: 17px; }
+  .time-box { min-width: 65px; padding: 12px; }
+  .time-box strong { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<!-- INTRO -->
+<section id="intro" class="screen active">
+  <div class="eyebrow">A little something for you</div>
+  <div class="envelope" onclick="openEnvelope()">✉️</div>
+  <h1>psst... <span class="gold">this one's for you.</span></h1>
+  <p class="subtitle">A little surprise, made with care ♡</p>
+  <button onclick="openEnvelope()">Open your letter</button>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdownScreen" class="screen">
+  <div class="eyebrow">Someone special was born today</div>
+  <h1>Almost time, <span class="gold">birthday boy.</span></h1>
+  <p class="subtitle">Your little surprise is waiting...</p>
+
+  <div class="countdown" id="countdown">
+    <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+    <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+  </div>
+
+  <p class="candle-note">The candles are waiting for you. ♡</p>
+  <button onclick="showBirthday()">Preview the birthday page</button>
+  <p class="small-note">Your actual surprise unlocks at 4:30 PM IST.</p>
+</section>
+
+<!-- BIRTHDAY -->
+<section id="birthdayScreen" class="screen">
+  <div class="eyebrow">December 10 · A day worth celebrating</div>
+  <h1>HAPPY BIRTHDAY, <span class="gold">VaRuN!</span></h1>
+  <p class="subtitle">Here's to another year of being wonderfully you.</p>
+
+  <div class="cake" id="cake">🎂</div>
+  <p class="candle-note" id="candleText">Make a wish and blow out your candle. ✨</p>
+  <button id="blowButton" onclick="blowCandle()">Blow out the candle</button>
+
+  <div id="letterButton" class="hidden">
+    <p class="subtitle">Your birthday letter is waiting...</p>
+    <button onclick="showLetter()">Read your letter ♡</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letterScreen" class="screen">
+  <div class="eyebrow">A little universe of wishes</div>
+  <div class="letter-wrap">
+    <h2>To VaRuN ♡</h2>
+
+    <p><strong>A VERY BELATED HAPPY BIRTHDAYYYYY!!</strong></p>
+
+    <p>Helloooo birthday boyyy!! Firstly haan haan I know I'm a little late, but meri wishes ki koi expiry date nahi hoti, samjhe? So consider this a little birthday gift that arrived fashionably late hehuhe. So here's a little something for you, something I hope you can come back to whenever you need a reminder of how much you deserve good things in life.</p>
+
+    <p>I don't know where to begin, honestly. But I'm really glad ki humari paths cross hui. Kabhi kabhi kuch log unexpectedly life mein aa jaate hain, and without even realising, they become a part of your everyday little moments. And I'm genuinely glad you're one of those people. You know, there's something I want you to remember. Sometimes people throw dirt on your name, while others give you flowers. And eventually, all that dirt and all those flowers become a garden. So never let the people who chose not to show up make you question the kind of person you are. Aapki value kisi ke birthday wish karne ya na karne se decide nahi hoti. You deserve friendships where you don't have to question whether you matter, where your presence is appreciated and where you never feel like you're asking for too much. And Varun, please don't ever measure your importance by how many people remembered a particular day. You deserve to be celebrated, not just on your birthday, but on ordinary Tuesdays, random afternoons and all those days when you feel like you're not doing enough. I hope life sends you people who remember the little things, who genuinely care, who stay when things aren't easy and who celebrate your smallest victories as if they're their own.</p>
+
+    <p>You once mentioned how expressing yourself to others isn't easy because you fear being judged, and how you haven't cried in years. I don't know everything that goes on inside your head, and I won't pretend that I do. But I hope someday you find people around whom you don't have to think twice before speaking your mind.</p>
+
+    <p>You don't always have to be composed, strong or have the perfect words. You don't have to turn every feeling into a joke or keep everything to yourself just because you're scared someone might misunderstand you. Your feelings deserve space too, and being vulnerable doesn't make you any less strong.</p>
+
+    <p>Also, I hope your final CS year goes wonderfully and that your master's plans abroad work out exactly how you've dreamed. May you get into a place that challenges you, inspires you and gives you countless opportunities to grow. New country, new beginnings, new experiences and hopefully a whole lot of happiness. I hope you make yourself proud, VaRuN. And even when things don't go according to plan, please remember that one setback doesn't define your entire journey.</p>
+
+    <p>Now, since it's your birthday, I have a little list of wishes for you. Actually, not a little list. A whole universe of wishes.</p>
+
+    <p class="letter-heading">For you. Only you. ♡</p>
+
+    <div class="wishes">
+      <p>For your happiness, for your family, for your success, for your prosperity, for your wealth, for your peace, for your strength, for your health, for your joy, for your safety, for your protection, for your dreams, for your future, for your growth, for your wisdom, for your freedom, for your lightness, for your clarity, for your abundance, for your confidence, for your comfort, for your harmony, for your longevity, for your contentment, for your fulfilment, for your light, for your everyday blessings, for your endless grace, for your courage, for your serenity, for your passion, for your resilience, for your vitality, for your rest, for your laughter, for your stability, for your security, for your safe harbours, for your good fortune, for your breakthroughs, for your quiet mornings, for your peaceful nights, for your gentle healing, for your self-love, for your inner peace, for your true friends, for your loyal bonds, for your inspiration, for your creativity, for your intuition, for your triumphs, for your victories, for your financial freedom, for your legacy, for your whole heart, for your infinite light, for your timeless joy, for your alignment, for your safe travels, for your bright ideas, for your deep connections, for your gentle spirit, for your fierce grace, for your effortless calm, for your endless luck, for your blooming confidence, for your quiet confidence, for your soul's delight, for your inner glow, for your warm home, for your clear path, for your smooth journeys, for your beautiful surprises, for your soft heart, for your brave spirit, for your golden opportunities, for your rising energy, for your inner warmth, for your absolute safety, for your unshakable trust, for your daily miracles, for your infinite potential, and for your boundless love.</p>
+    </div>
+
+    <p class="letter-heading">For every little thing your heart has ever wished for, even the ones you've never said out loud. Only for you.</p>
+
+    <p>I hope this year gives you reasons to smile that you never have to force. I hope you experience friendships that feel like home, opportunities that change your life for the better and moments that make you stop and think, "Damn, I'm really happy to be here."</p>
+
+    <p>And whenever you have a breakdown, a bad day, or one of those moments when everything feels a little too much, remember that you can always talk to me. You don't need to put on a happy face or pretend everything is fine. You can be your completely unfiltered self. I'll listen to your random rants just as happily as I'll listen to your biggest dreams.</p>
+
+    <p>Here's to all the beautiful things waiting for you. To the dreams you're yet to achieve, the places you're yet to visit, the people you're yet to meet and the versions of yourself you're yet to discover.</p>
+
+    <p><strong>Happy birthday once again, my dear Varun!</strong></p>
+
+    <p class="closing">May the world be gentle with you, may your dreams find their way to you, and may you always find flowers growing wherever life once threw dirt.</p>
+
+    <p class="closing"><strong>The world has so many flowers left to give you. I hope you never stop looking for them. ♡</strong></p>
+
+    <p>And please, don't forget that you matter. Not because of what you achieve, not because of who remembers you, but simply because you're you.</p>
+
+    <p>With lots of love,</p>
+    <p class="signature">Riddhieee</p>
+
+    <p class="ps">P.S. 11:11 pe wish maangna mat bhoolna. Iss baar I hope the universe listens to every single one of them.</p>
+
+    <p class="closing"><span class="flower">✿</span> ♡ <span class="flower">✿</span></p>
+  </div>
+  <p class="small-note">Made with care, just for you.</p>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicButton" onclick="toggleMusic()">♫ Play music</button>
+
+<script>
+const unlockTime = new Date("2026-12-10T16:30:00+05:30").getTime();
+const params = new URLSearchParams(window.location.search);
+const previewMode = params.get("preview") === "1";
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function openEnvelope() {
+  if (Date.now() >= unlockTime) {
+    showBirthday();
+  } else {
+    showScreen("countdownScreen");
+  }
+}
+
+function showBirthday() {
+  showScreen("birthdayScreen");
+}
+
+function showLetter() {
+  showScreen("letterScreen");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function blowCandle() {
+  document.getElementById("cake").textContent = "🎂✨";
+  document.getElementById("candleText").textContent =
+    "Wish made. May this year be kind to you. ♡";
+  document.getElementById("blowButton").classList.add("hidden");
+  document.getElementById("letterButton").classList.remove("hidden");
+}
+
+function updateCountdown() {
+  const remaining = unlockTime - Date.now();
+
+  if (remaining <= 0) {
+    if (document.getElementById("countdownScreen").classList.contains("active")) {
+      showBirthday();
+    }
+    return;
+  }
+
+  const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+  const seconds = Math.floor((remaining / 1000) % 60);
+
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// If opened after the unlock time, go straight to the birthday page.
+// Add ?preview=1 to the URL to preview the birthday page at any time.
+if (previewMode || Date.now() >= unlockTime) {
+  showBirthday();
+}
+
+let playing = false;
+
+function toggleMusic() {
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (!playing) {
+    music.play().then(() => {
+      playing = true;
+      button.textContent = "♫ Pause music";
+    }).catch(() => {
+      button.textContent = "Music unavailable";
+    });
+  } else {
+    music.pause();
+    playing = false;
+    button.textContent = "♫ Play music";
+  }
+}
+</script>
+</body>
+</html>
